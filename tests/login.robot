@@ -23,7 +23,7 @@ Library                 Browser
 Resource                ../resources/common.resource
 Variables               ../env.py
 
-Suite Setup             New Browser    chromium    headless=False
+Suite Setup             New Browser    chromium    headless=True
 Suite Teardown          Close Browser
 
 Test Tags               smoke    login
@@ -67,15 +67,11 @@ ${INVALID_PASSWORD}     nononononon!!456
 #    Log To Console        ${selektori}
 #    [Teardown]            Close Browser
 
-
 Open Login Page
     [Documentation]        Testataan, että sivusto aukeaa
     New Page               ${BASE_URL}
 
     Get Title        ==    Example application
-
-    Close Browser
-
 
 Kirjautumislomake etusivulla
     [Documentation]            Varmistetaan, että kirjautumislomake sisältää vaaditut kentät.
@@ -87,8 +83,6 @@ Kirjautumislomake etusivulla
     Wait For Elements State    input[type="email"]           visible
     Wait For Elements State    input[type="password"]        visible
     Wait For Elements State    ${SIGN_IN}                    visible
-
-    Close Context
 
 Jane Doe kirjautuu
     [Documentation]             Käyttäjä ohjataan kirjautumisen jälkeen /dashboard, jossa tervetuloa-viesti.
