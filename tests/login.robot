@@ -150,9 +150,9 @@ Yritä kirjautua
 
 #seuraava ehto siksi, että voidaan antaa arvo käsin tai salaisella muuttujalla:
 Täytä kenttä
-    [Arguments]    ${selektori}    ${arvo}
-    IF    type($arvo).__name__ == "Secret"
-        Fill Secret    ${selektori}    ${arvo}
+    [Arguments]     ${selektori}    ${arvo}
+    IF      type($arvo).__name__ == "Secret"
+                    Fill Secret    ${selektori}    ${arvo}
     ELSE
-        Fill Text      ${selektori}    ${arvo}
+                    Fill Text      ${selektori}    ${arvo}
     END

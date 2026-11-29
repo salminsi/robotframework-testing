@@ -12,10 +12,14 @@ Tässä tiedostossa kerron ohjeet tämän projektin pystyttämiseen, pyrkien syv
 
 Harjoitustyöni aloitin luomalla Ohjelmistoprojekti 1 -sovelluksellemme robot-testejä. Sen jälkeen perustin tämän repositorion, sekä projektini lokaaleille tiedostoille virtuaalisen ympäristön.
 
-Virtuaalisen ympäristön saat halutessasi näillä komennoilla (Windows), jotka ajetaan projektin juuressa, ennen muita Robot Frameworkin asennuksia:
+Virtuaalisen ympäristön saat halutessasi seuraavilla komennoilla (Windows), jotka ajetaan projektin juuressa komentokehotteessa, ennen muita Robot Frameworkin asennuksia.
 
+Tämä luo virtuaalisen ympäristön:
 ```cmd
 python -m venv .venv
+```
+Tämä aktivoi sen käyttöön:
+```cmd
 .venv\Scripts\activate.bat
 ```
 
@@ -118,6 +122,11 @@ Testien kirjoittamista saattaa auttaa testin nauhoittaminen, jota en kuitenkaan 
 pip install robotframework-browser-recorder
 ```
 
+Muistutuksena, kun asennetaan virtuaaliympäristössä, tulee polun alussa näkyä .venv. Jos etuliite puuttuu, niin aktivoi ympäristö uudelleen käyttöön.  
+__(.venv)__ C:\Users\...
+
+Päivitä asennusten myötä requirements.txt.
+
 
 ### Tehtävänanto
 
@@ -168,18 +177,13 @@ Poimi selektori
     [Teardown]    Close Browser
 ```
 
-Toinen haaste mitä kohtasin, oli etten saanut Robot Frameworkia suoraan lukemaan tiedostoa .env, jonne olen luetellut tunnukset ja salasanat. Tämän vuoksi loin erillisen python-tiedoston, jonka tehtävä on lukea arvot .env -tiedostosta ja antaa ne salaisina Robot-muuttujina testitiedostoille.
+Toinen haaste jonka kohtasin, oli ettei Robot Framework suoraan lue tiedostoa .env, jonne olen luetellut tunnukset ja salasanat. En ottanut toteutukseen mukaan Typescriptiä, kuten Playwright-tehtävässä, joten ratkaisuna loin erillisen Python-tiedoston env.py, jonka tehtävänä on lukea arvot .env -tiedostosta ja palauttaa ne Robot Frameworkille salaisina muuttujina sanakirjan muodossa.
 
-Tämä edellytti asennusta:
+Tämä edellytti python-dotenv (https://pypi.org/project/python-dotenv/) asennusta:
 
 ```cmd
 pip install python-dotenv
 ```
-
-Muistutuksena, kun asennetaan virtuaaliympäristössä, tulee komentokehotteessa näkyä se polun alussa:  
-__(.venv)__ C:\Users\...
-
-Päivitä myös requirements.txt.
 
 Testitiedostossa otin salaiset muuttujat käyttöön:
 
@@ -195,7 +199,7 @@ Fill Secret    input[type="email"]       ${JANE_USERNAME}
 Fill Secret    input[type="password"]    ${JANE_PASSWORD}
 ```
 
-Env.py ei sisällä salaisuuksia, joten riittää kun .gitignoressa on estettynä .env. ja results/.
+Env.py ei sisällä salaisuuksia, joten riittää kun .gitignoressa on estettynä .env ja results/.
 Secret piilottaa arvot vain lokituksesta.
 
 Env. -tiedostoni on muodossa:
@@ -214,8 +218,7 @@ BOB_USERNAME=muuta-osoite@example.com
 BOB_PASSWORD='muuta-tieto'
 ```
 
-VS Codeen asentamaani lisäosaa käytin lopulta hyvin vähän. Pari syntaksivirhettä sain sen avulla korjattua, mutta en varsinaisesti omaksunut lisäosan käyttöä mukaan testien kirjoittamiseen.
-
+VS Codeen asentamaani lisäosaa käytin lopulta hyvin vähän. Pari virhettä sain sen avulla korjattua, mutta en varsinaisesti omaksunut lisäosan käyttöä mukaan testien kirjoittamiseen. Se ei osannut aina ehdottaa ratkaisuja ongelmiini enkä kokenut sen varsinaisesti sujuvoittavan työtä. Ajoin paljon yksittäistä testiä, mutta tein sen komentojen kautta. Itselleni se oli sujuvaa niin, mutta lisäosan hyöty on, että siellä on valmis play-nappi yksittäiselle testille. Jäi kuitenkin itselleni arvoitukseksi, olisiko lisäosasta ollut muutakin hyötyä, jota en vain oppinut hyödyntämään.
 
 # Harjoitustyön toinen osuus
 
