@@ -1,4 +1,23 @@
 *** Settings ***
+#mallipohja asetuksille:
+#Documentation
+#Metadata
+
+#Library    BuiltIn
+#Library    3rd Party
+#Library    Custom
+#Resource
+#Variables
+
+#Suite Setup
+#Suite Teardown
+#Test Setup
+#Test Teardown
+#Test Template
+#Test Timeout
+
+#Test Tags
+
 Documentation           Kirjautumisen testit
 Library                 Browser
 Resource                ../resources/common.resource
@@ -7,10 +26,12 @@ Variables               ../env.py
 Suite Setup             New Browser    chromium    headless=False
 Suite Teardown          Close Browser
 
+Test Tags               smoke    login
+
 
 *** Variables ***
 # mallipohja muuttujille:
-#${VARIABLE}  This is a Variable
+#${VARIABLE}             This is a Variable
 #${COMPOSITE VARIABLES}  ${VARIABLE} with other variables.
 
 ${BASE_URL}             https://authentication-6o1.pages.dev
@@ -62,7 +83,7 @@ Open Login Page
 
 Kirjautumislomake etusivulla
     [Documentation]            Varmistetaan, että kirjautumislomake sisältää vaaditut kentät.
-    [Tags]    smoke            login
+    [Tags]                     smoke    login
 
     New Context
     New Page                    ${BASE_URL}
@@ -141,6 +162,17 @@ Alice kirjautuu ulos
 
 
 *** Keywords ***
+#Mallipohja avainsanoille:
+#Keyword
+#    [Documentation]
+#    [Tags]
+#    [Arguments]
+#    [Timeout]
+#    [Setup]
+#    Static Variable Assignments
+#    Keyword Calls
+#    [Teardown]
+
 Yritä kirjautua
     [Arguments]            ${email}    ${password}
     New Page               ${BASE_URL}
@@ -148,7 +180,7 @@ Yritä kirjautua
     Täytä kenttä          input[type="password"]    ${password}
     Click                  ${SIGN_IN}
 
-#seuraava ehto siksi, että voidaan antaa arvo käsin tai salaisella muuttujalla:
+#seuraava ehto siksi, että voidaan antaa arvo joko käsin tai salaisella muuttujalla:
 Täytä kenttä
     [Arguments]     ${selektori}    ${arvo}
     IF      type($arvo).__name__ == "Secret"
