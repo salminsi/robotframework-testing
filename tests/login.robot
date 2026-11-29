@@ -34,7 +34,7 @@ Test Tags               smoke    login
 #${VARIABLE}             This is a Variable
 #${COMPOSITE VARIABLES}  ${VARIABLE} with other variables.
 
-${BASE_URL}             https://authentication-6o1.pages.dev
+${BASE_URL}             https://authentication-6o1.pages.dev/
 
 ${SIGN_IN}              role=button[name="Sign in"s]
 ${LOGOUT}               role=button[name="Logout"s]
@@ -134,8 +134,8 @@ Tuntematon käyttäjätunnus
 
 Dashboardille ei pääse kirjautumatta
     [Documentation]             Kirjautumaton käyttäjä siirretään Dashboardilta kirjautumiseen.
-    New Page                    ${BASE_URL}/dashboard
-    Get Url        ==           ${BASE_URL}/  
+    New Page                    ${BASE_URL}dashboard
+    Get Url        ==           ${BASE_URL}  
     Wait For Elements State     ${SIGN_IN}        visible
     Get Url    not contains     dashboard
 
@@ -146,7 +146,7 @@ Alice kirjautuu ulos
     Fill Secret                 input[type="password"]    ${ALICE_PASSWORD}
     Click                       ${SIGN_IN}
     Click                       ${LOGOUT}
-    Get Url        ==           ${BASE_URL}/ 
+    Get Url        ==           ${BASE_URL} 
     Wait For Elements State     ${SIGN_IN}    visible
     Get Url     not contains    dashboard
 
