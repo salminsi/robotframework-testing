@@ -20,7 +20,6 @@
 
 Documentation           Kirjautumisen testit
 Library                 Browser
-Resource                ../resources/common.resource
 Variables               ../env.py
 
 Suite Setup             New Browser    chromium    headless=True
