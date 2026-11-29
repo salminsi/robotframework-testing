@@ -33,13 +33,14 @@ Tämän jälkeen otetaan käyttöön Robot Framework:
 ```cmd
 pip install robotframework
 pip install robotframework-browser
-rfbrowser init chromium
+rfbrowser init
 ```
 
-HUOM. Itse ajoin nämä komennot ongelmitta, koska koneellani on NodeJS. Mikäli se puuttuu, rfbrowser init ei luultavasti onnistu (https://medium.com/@zorozeri/test-automation-using-robot-framework-with-browser-library-1-f994af6f78b1). Tämän vuoksi voi olla suositellumpaa suorittaa asennus seuraavalla komennolla, jolloin NodeJS:ää ei tarvita (https://robotframework-browser.org/#start), koska se tulee lisäosana:
+HUOM. Itse ajoin nämä komennot ongelmitta, koska koneellani on NodeJS. Robot Framework ei tarvitse Nodea, mutta Browser-kirjasto tarvitsee. Mikäli se puuttuu, rfbrowser init ei onnistu (https://medium.com/@zorozeri/test-automation-using-robot-framework-with-browser-library-1-f994af6f78b1). Tällöin on suositellumpaa suorittaa asennus seuraavalla komennolla, jolloin NodeJS:ää ei tarvita erikseen (https://robotframework-browser.org/#start), koska se tulee lisäosana:
 
 ```cmd
-py -m pip install "robotframework-browser[bb]"
+pip install "robotframework-browser[bb]"
+rfbrowser install
 ```
 
 Halutessasi voit tarkastaa onko NodeJS asennettuna. Jos on, saat tuloksena versionumerot:
@@ -48,8 +49,8 @@ Halutessasi voit tarkastaa onko NodeJS asennettuna. Jos on, saat tuloksena versi
 node -v
 npm -v
 ```
-![Node](./images/node.png)  
-![Npm](./images/npm.png)
+![Node asennettuna](./images/node.png)  
+![Npm asennettuna](./images/npm.png)
 
 Kun Robot Framework ympäristö on kunnossa, voit muutaman testin tehtyäsi taikka myöhemmin, ajaa vielä tämän:
 
@@ -163,18 +164,19 @@ Lisäksi:
 
 ### Toteutus
 
-Tehtävänantoon vastaavat testit loin tämän repositorion kansioon tests ja tiedostoihin login.robot sekä register.robot. Report.html on tärkeä apuväline, kun testi ei mene läpi: raportti kannattaa avata selaimeen ja sieltä saa hyvin osviittaa siitä, mikä kohta testissä epäonnistuu ja miksi.  
+Tehtävänantoon vastaavat testit loin tämän repositorion kansioon tests ja tiedostoihin login.robot sekä register.robot. Report.html on tärkeä apuväline, kun testi ei mene läpi: raportti kannattaa avata selaimeen ja sieltä saa hyvin osviittaa siitä, mikä kohta testissä epäonnistuu ja miksi:
+![Epäonnistuneen testin raportti](./images/reportfail.png)  
 
-Alun haasteissa turvauduin Browser -kirjaston Record Selectorin käyttöön. Se ei nauhoita testiä, mutta palauttaa klikatun elementin selektorin:
+Alun haasteissa turvauduin Browser -kirjaston Record Selectorin käyttöön. Se ei nauhoita testiä, mutta palauttaa klikatun elementin selektorin. Headless pitää tällöin olla False-tilassa, jotta selain aukeaa tarkasteltavaksi.
 
 ```robotframework
 *** Test Cases ***
 Poimi selektori
-    New Browser    chromium    headless=False
-    New Page    https://authentication-6o1.pages.dev/
-    ${selektori}=    Record Selector
-    Log To Console    ${selektori}
-    [Teardown]    Close Browser
+    New Browser         chromium    headless=False
+    New Page            https://authentication-6o1.pages.dev/
+    ${selektori}=       Record Selector
+    Log To Console      ${selektori}
+    [Teardown]          Close Browser
 ```
 
 Toinen haaste jonka kohtasin, oli ettei Robot Framework suoraan lue tiedostoa .env, jonne olen luetellut tunnukset ja salasanat. En ottanut toteutukseen mukaan Typescriptiä, kuten Playwright-tehtävässä, joten ratkaisuna loin erillisen Python-tiedoston env.py, jonka tehtävänä on lukea arvot .env -tiedostosta ja palauttaa ne Robot Frameworkille salaisina muuttujina sanakirjan muodossa.
@@ -219,6 +221,14 @@ BOB_PASSWORD='muuta-tieto'
 ```
 
 VS Codeen asentamaani lisäosaa käytin lopulta hyvin vähän. Pari virhettä sain sen avulla korjattua, mutta en varsinaisesti omaksunut lisäosan käyttöä mukaan testien kirjoittamiseen. Se ei osannut aina ehdottaa ratkaisuja ongelmiini enkä kokenut sen varsinaisesti sujuvoittavan työtä. Ajoin paljon yksittäistä testiä, mutta tein sen komentojen kautta. Itselleni se oli sujuvaa niin, mutta lisäosan hyöty on, että siellä on valmis play-nappi yksittäiselle testille. Jäi kuitenkin itselleni arvoitukseksi, olisiko lisäosasta ollut muutakin hyötyä, jota en vain oppinut hyödyntämään.
+
+Tiedostoon login.robot jätin kommentteihin Robot Frameworkin viralliset mallipohjat eri osioille (https://docs.robotframework.org/docs/style_guide) jokaisen osion alkuun (Settings, Variables, Test Cases, Keywords).
+
+Raportti läpäistyistä testeistä:
+
+![Testitulokset terminaalissa](./images/tulos.png)
+![Testitulokset report.html](./images/reportpass.png)
+
 
 # Harjoitustyön toinen osuus
 
