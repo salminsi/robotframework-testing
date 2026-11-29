@@ -1,16 +1,16 @@
-# Keskeneräinen harjoitustyö
+# Harjoitustyö: Robot Framework
 
 Tämä harjoitustyö on toteutettu loppuvuonna 2026 osana kurssia Ohjelmistokehityksen teknologioita (ajankohtaiset teknologiat) ja työn tavoitteena on tutustua ja opiskella itsenäisesti testiautomaatiotyökalun Robot Framework käyttöä.
 
 ## Taustat ja johdanto
 
-Tässä tiedostossa kerron ohjeet tämän projektin pystyttämiseen, pyrkien syventämään tietoutta tarpeellisista vaiheista otettaessa Robot Frameworkia käyttöön, kirjastona käytän Browseria. Kerron hieman yleistä tietoa Robot Frameworkista sekä ohjeistuksen, minkälaisiin testitapauksiin kehitän ja suoritan testit Robot Frameworkilla tässä repositoriossa. Testattavien asioiden ohjeistus mukailee kurssin toista tehtävänantoa, joka on laadittu Playwright-testien tekemiseen. Eli olen kurssilla aiemmin toteuttanut nämä samat testit kertaalleen, mutta työkalulla Playwright ja kielenä TypeScript. Nyt opettelen itsenäisesti Robot Frameworkia tämän harjoitustyön parissa, kokemusta Robot Frameworkista minulla ei ennestään ole. Lisäksi osana harjoitustyötä laadin automaatiotestit toiseen sovellukseen, tähän palaan dokumentin myöhemmissä vaiheissa. 
+Tässä tiedostossa kerron ohjeet tämän projektin pystyttämiseen, pyrkien syventämään tietoutta tarpeellisista vaiheista otettaessa Robot Frameworkia käyttöön, kirjastona käytän Browseria. Kerron hieman yleistä tietoa Robot Frameworkista sekä ohjeistuksen, minkälaisiin testitapauksiin kehitän ja suoritan testit Robot Frameworkilla tässä repositoriossa. Testattavien asioiden ohjeistus mukailee kurssin toista tehtävänantoa, joka on laadittu Playwright-testien tekemiseen. Eli olen samalla kurssilla aiemmin toteuttanut nämä samat testit kertaalleen, mutta työkalulla Playwright ja kielenä TypeScript. Nyt opettelen itsenäisesti Robot Frameworkia. Kokemusta Robot Frameworkista minulla ei ennestään ole. Lisäksi osana harjoitustyötä laadin automaatiotestit toiseen sovellukseen, tähän palaan dokumentin myöhemmissä vaiheissa. 
 
 *”Tutustun Robot Frameworkiin ja koitan tehdä saman harjoituksen kuin teimme Playwright-tehtävässä. Mahdollisuuksien mukaan, kun aikaa riittää, kirjoitan Robot-testejä Ohjelmistoprojekti 1 -sovelluksellemme.”*
 
 ## Aloitus ja asennus
 
-Harjoitustyöni aloitin luomalla Ohjelmistoprojekti 1 -sovelluksellemme robot-testejä. Sen jälkeen perustin tämän repositorion, sekä projektini lokaaleille tiedostoille virtuaalisen ympäristön.
+Harjoitustyöni aloitin luomalla Ohjelmistoprojekti 1 -sovelluksellemme robot-testejä. Vasta sen jälkeen perustin tämän repositorion ja aloitin varsinaisen opettelun Robot Frameworkin parissa lukemalla paljon eri lähdemateriaalia. Samalla huomasin, että vaikka toisen kurssin ensimmäiset testini olivat menneet läpi, niissä silti oli virheitä tai vähintään hyvän käytänteen vastaista koodia, jotka tulen korjaamaan harjoitustyöni edetessä. Tässä vaiheessa kuitenkin jatkoin tämän repositorion parissa ja aloitin projektin luomalla lokaaleille tiedostoille virtuaalisen ympäristön. Python-pohjaisena työkaluna Robot Framework tarvitsee myös Pythonin. Itselläni se jo on, mutta mikäli se puuttuu, niin aloita asentamalla ensin Python.
 
 Virtuaalisen ympäristön saat halutessasi seuraavilla komennoilla (Windows), jotka ajetaan projektin juuressa komentokehotteessa, ennen muita Robot Frameworkin asennuksia.
 
@@ -23,7 +23,7 @@ Tämä aktivoi sen käyttöön:
 .venv\Scripts\activate.bat
 ```
 
-Virtuaalinen ympäristö eristää projektin riippuvuudet, estäen mahdolliset kirjastojen versioristiriidat, tehden projekteista toimintavarmempia (vanhat projektit ei rikkoudu version muuttuessa, kun tehdään uusia projekteja). Samalla myös järjestelmä ja Python-asennus pysyy puhtaampana, kun aliriippuvuudet ovat omissa virtuaaliympäristöissään. (https://docs.python.org/3/library/venv.html).
+Virtuaalinen ympäristö eristää projektin riippuvuudet, estäen mahdolliset kirjastojen versioristiriidat ja tehden projekteista toimintavarmempia (vanhat projektit ei rikkoudu version muuttuessa, kun tehdään uusia projekteja). Samalla myös järjestelmä ja Python-asennus pysyy puhtaampana, kun aliriippuvuudet ovat omissa virtuaaliympäristöissään. (https://docs.python.org/3/library/venv.html).
 
 Mielenkiinnosta aihetta kohtaan löysin artikkelin, jossa Python-kehittäjä Marcin Kozak kehoittaa käyttämään virtuaaliympäristöjä heti alusta alkaen, jotta aloittelija voi säästyä myöhemmiltä harmeilta: https://medium.com/data-science/python-virtual-environments-why-and-when-should-you-use-them-be57b0c0323d.
 
@@ -74,7 +74,6 @@ py -m robot tests/login.robot
 
 ![Eka testitulos](./images/firstresult.png)
 
-
 ### Testien suorittamisen jälkeen muodostuvat:
 
 - report.html – testiraportti
@@ -110,14 +109,13 @@ Osio sisältää testitapaukset. Kaikki edellä lueteltujen osioiden asiat voisi
 
 Lähde: https://www.theseus.fi/server/api/core/bitstreams/af44cbe9-620c-43c4-9cf0-a6aacfae1245/content.
 
-
 ## Testien toteuttaminen tehtävänannon mukaisesti
 
 Tätä tehtävää suorittaessani käytän hyödykseni ensisijaisesti Robot Frameworkin virallista sivustoa https://docs.robotframework.org/. Sivustolle on koottu hyödyllisiä oppaita, kuten https://docs.robotframework.org/docs/getting_started/how_to_write_rf ja https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html.  
 
 Testit voidaan kirjoittaa vaikka muistioon ja ajaa komentokehotteen kautta, mutta koodieditorin käyttö tekee testien kirjoittamisesta huomattavasti mukavampaa, sekä helpottaa virheiden etsintää. Käytän tehtävää tehdessä VS Code Editoria, johon olen ladannut lisäosan RobotCode - Robot Framework Support. Nähtäväksi jää, auttaako lisäosa esimerkiksi koodivirheiden kanssa.
 
-Testien kirjoittamista saattaa auttaa testin nauhoittaminen, jota en kuitenkaan itse käyttänyt. Tutkin kuitenkin, että saatavilla olisi kolmannen osapuolen paketti (https://pypi.org/project/robotframework-browser-recorder/), joka käyttää Playwrightin codegen-työkalua ja muuntaa tuloksen Robot Framework -syntaksiksi. Asennus tarvitaan:
+Testien kirjoittamista saattaa auttaa testin nauhoittaminen, jota en kuitenkaan itse käyttänyt. Tutkin kuitenkin, että saatavilla olisi kolmannen osapuolen paketti https://pypi.org/project/robotframework-browser-recorder/, joka käyttää Playwrightin codegen-työkalua ja muuntaa tuloksen Robot Framework -syntaksiksi. Asennus tarvitaan:
 
 ```cmd
 pip install robotframework-browser-recorder
@@ -128,7 +126,6 @@ __(.venv)__ C:\Users\...
 
 Päivitä asennusten myötä requirements.txt.
 
-
 ### Tehtävänanto
 
 Testattava sivusto: https://authentication-6o1.pages.dev/.  
@@ -136,7 +133,7 @@ Huom. sivustolla tehdyt rekisteröitymiset ja kirjautumiset ovat voimassa vain s
 
 Tehtävässä hyödynnän aiemmin annetun Playwright-tehtävän valmiita käyttäjätunnuksia ja salasanoja, jotka piilotan ympäristömuuttujiin.
 
-Kussakin testitapauksessa tulee tehdä tarkoituksenmukaiset toimet (Click Element, Input Text, jne.) ja vaadittavat tarkastukset (Should Be Equal, Element Should Be Visible, jne.), jotta voidaan varmistaa, että testattava toiminnallisuus toimii odotetusti. Testitapauksissa tulee huomioida myös tyypilliset virhetilanteet (väärä salasana, pakollinen kenttä, jne.) ja niiden käsittely.
+Kussakin testitapauksessa tulee tehdä tarkoituksenmukaiset toimet ja vaadittavat tarkastukset, jotta voidaan varmistaa, että testattava toiminnallisuus toimii odotetusti. Testitapauksissa tulee huomioida myös tyypilliset virhetilanteet ja niiden käsittely.
 
 #### Kirjautuminen (login.robot)
 
@@ -161,13 +158,13 @@ Lisäksi:
 - Rekisteröityminen kelvollisilla tiedoilla luo tunnuksen, näyttää onnistumisviestin ja ohjaa kirjautumissivulle.
 - Rekisteröitymisessä luotua tiliä tulee voida käyttää kirjautumiseen heti rekisteröitymisen jälkeen (saman testitapauksen sisällä).
 
-
 ### Toteutus
 
-Tehtävänantoon vastaavat testit loin tämän repositorion kansioon tests ja tiedostoihin login.robot sekä register.robot. Report.html on tärkeä apuväline, kun testi ei mene läpi: raportti kannattaa avata selaimeen ja sieltä saa hyvin osviittaa siitä, mikä kohta testissä epäonnistuu ja miksi:
+Tehtävänannon ratkaisevat testit loin tämän repositorion kansioon tests ja tiedostoihin login.robot sekä register.robot. Tärkeänä apuvälineenä toimi report.html silloin, kun testi ei mennyt läpi: raportti avataan selaimeen ja sieltä saa hyvin osviittaa siitä, mikä kohta testissä epäonnistuu ja miksi.
+  
 ![Epäonnistuneen testin raportti](./images/reportfail.png)  
-
-Alun haasteissa turvauduin Browser -kirjaston Record Selectorin käyttöön. Se ei nauhoita testiä, mutta palauttaa klikatun elementin selektorin. Headless pitää tällöin olla False-tilassa, jotta selain aukeaa tarkasteltavaksi.
+  
+Alun haasteissa turvauduin Browser -kirjaston Record Selectorin käyttöön. Se ei nauhoita testiä, mutta palauttaa klikatun elementin selektorin. Headless pitää tällöin olla False-tilassa, jotta selain aukeaa tarkasteltavaksi:
 
 ```robotframework
 *** Test Cases ***
@@ -226,50 +223,30 @@ Tiedostoon login.robot jätin kommentteihin Robot Frameworkin viralliset mallipo
 
 Raportti läpäistyistä testeistä:
 
-![Testitulokset terminaalissa](./images/tulos.png)
+![Testitulokset terminaalissa](./images/tulos.png)  
+  
 ![Testitulokset report.html](./images/reportpass.png)
-
 
 # Harjoitustyön toinen osuus
 
-Sisällytin harjoitustyöhöni testien tekemisen kurssille Ohjelmistoprojekti 1. Olemme ko. kurssilla tehneet lipunmyynti-sovellusta Fullstack -työnä ja otin tehtäväkseni koodata työhön automaatiotestejä, jotka testaavat käyttöliittymää käyttäjän näkökulmasta (end-to-end) Robot Frameworkilla. Kaikki Robot-testit sekä tiimitovereitani varten laatima readme.md -ohjeistus ovat minun käsialaani, ja ne löytyvät osoitteesta: https://github.com/YKKOSET/Lippumyynti-ohjelma/tree/main/robot-tests. Käyttöliittymän edetessä päivitän ja lisään testejä joulukuulle 2026 asti, jolloin projektimme on määrä valmistua. 
-
+Sisällytin harjoitustyöhöni testien tekemisen kurssilla Ohjelmistoprojekti 1. Olemme ko. kurssilla tehneet lipunmyynti-sovellusta Fullstack -työnä ja otin tehtäväkseni koodata työhön automaatiotestejä, jotka testaavat käyttöliittymää käyttäjän näkökulmasta (end-to-end) Robot Frameworkilla. Kaikki Robot-testit sekä tiimitovereitani varten laatima readme.md -ohjeistus ovat minun käsialaani, ja ne löytyvät osoitteesta: https://github.com/YKKOSET/Lippumyynti-ohjelma/tree/main/robot-tests. Käyttöliittymän edetessä päivitän ja lisään testejä joulukuulle 2026 asti, jolloin projektimme on määrä valmistua. 
 
 # Tietoa työkalusta Robot Framework
 
+Suomalaislähtöinen v. 2005 Pekka Klärkin (ent. Laukkanen) diplomityöstä (tutustu työhön: http://eliga.fi/Thesis-Pekka-Laukkanen.pdf) alkunsa saanut ja Nokia Networksilla kehitetty Robot Framework (https://youtu.be/r5hN3oFvbfY?si=nUyzCxFuHi-Px7bk) on ilmainen avoimen lähdekoodin testiautomaatiokehys, jota käytetään erityisesti *hyväksymistestaukseen (lue lisää aiheesta alempana), sekä robotiikkaprosessien automatisointiin (RPA). Toimintoja laajennetaan eri kirjastoin, ja työkalun monipuolisuus on tehnyt siitä suositus lukuisilla eri toimialoilla. Python-pohjaisena se soveltuu laajasti käytettäväksi eri sovelluksien, niin web- kuin mobiili, sekä rajapintojen testaamiseen (https://www.nextcon.fi/blogi/mika-on-robot-framework-ja-miten-se-toimii/). Parhaiten Robot Framework sopii heterogeenisiin ympäristöihin, tarjoten valmiita kirjastoja ja yhden paikan, josta käsin hallita mm. web-käyttöliittymiä, tietokantoja, REST-rajapintoja, sulautettuja järjestelmiä ja mukautettuja käyttöliittymiä (https://www.richard-seidl.com/en/podcast/robot-framework-origin/).
 
+Vuonna 2015 kehityksestä vastaamaan siirtyi Robot Framework Foundation, joka on voittoa tavoittelematon konsortio. Säätiö maksaa tekijöille siitä, että Robot Frameworkia kehitetään ja ylläpidetään sekä laajempaa ekosysteemiä tuetaan. Takana on lukuisia organisaatioita rahoittamassa toimintaa jäsenmaksujen muodossa, yhteisenä intressinä turvata Robot Frameworkin kehitys nyt ja tulevaisuudessa. (https://robotframework.org/foundation/). 
   
-    
-     
+Robot-testit onnistuvat esimerkiksi Windowsin tehtävien ajoituksella ajastaa automaattisesti ajettavaksi tiettyyn aikaan, tai säännöllisin väliajoin. Tällä tavoin Robot Frameworkin avulla voidaan esimerkiksi automatisoida jonkin järjestelmän laadunvalvontaa tai muuta ylläpitoa, jolloin tarvittavat toimenpiteet tulevat varmemmin tehtyä riittävän usein, ja manuaalityötä nopeammin.
 
-Testit onnistuu ajastaa järjestelmään automaattisesti ajettavaksi tiettyyn aikaan, tai esimerkiksi säännöllisin väliajoin. Tällä tavoin Robot Frameworkin avulla voidaan esimerkiksi automatisoida jonkin järjestelmän ylläpitotoimia. Järjestelmä ajaa ajastetut testit huomattavan nopeasti. Samalla tarvittavat toimenpiteet tulevat varmemmin tehtyä riittävän usein.
+#### *Hyväksymistestaus (UAT testaus)
 
+Hyväksymistestauksella tarkoitetaan ohjelmistotestauksen viimeistä vaihetta, ennen virallista käyttöönottoa. Tarkoituksena on varmistaa, että ohjelmisto toimii kaikilta osin loppukäyttäjän käytössä suunnitellusti. Hyväksymistestaus pitää sisällään liiketoimintaprosessien E2E (end-to-end) testauksen ja loppukäyttäjien palautteen perusteella tehtävät muutokset. (https://www.valagroup.com/fi/blogi/hyvaksymistestaus/). 
 
+### Miten Robot Framework testaa itseään?
 
-
-
-
-
-
-
-<!-- 
-# Tänne tulee Ohjelmistokehityksen teknologioiden kurssin harkkatyön raportti!
-
-Syventävää tietoa Robot Frameworkista.
-
-Harkkatyön videoesittely erikseen. 
-
-Muistan lisätä tänne myös linkit Ohjelmistoprojekti 1 tekemiini automaatiotesteihin, sekä esittelen ne videolla myös.
-
-
-Lisää kuva onnistuneista testeistä (tässä repossa olevat). -->
-
-<!-- Tunnukset piiloon. -->
-
-
-
-  
-
+*"Robot Frameworkia testataan Robot Frameworkilla. Projekti ylläpitää lähes 7 000 Robot Frameworkin testitapausta itse frameworkille sekä useita satoja yksikkötestejä."* 
+(https://www.richard-seidl.com/en/podcast/robot-framework-origin/)
 
 # In english: Robot Framework Authentication Tests
 
