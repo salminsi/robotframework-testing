@@ -39,13 +39,9 @@ ${BASE_URL}             https://authentication-6o1.pages.dev
 ${SIGN_IN}              role=button[name="Sign in"s]
 ${LOGOUT}               role=button[name="Logout"s]
 
-${VALID_EMAIL}          test@example.com
-${VALID_PASSWORD}       Password123
-${INVALID_EMAIL}        nonono@nono.com
+${INVALID_EMAIL}        nononono.com
+${UNKNOWN_EMAIL}        tuntematon@nono.com
 ${INVALID_PASSWORD}     nononononon!!456
-${newname}=             Matti Meikäläinen
-${newemail}=            matti.meikalainen@example.com
-${newpassword}=         Password123
 
 
 *** Test Cases ***
@@ -66,7 +62,7 @@ ${newpassword}=         Password123
 # avaa selaimen, jonka avulla voi tarkistaa elementtien nimet
 #Poimi selektori
 #    New Browser           chromium    headless=False
-#    New Page              https://authentication-6o1.pages.dev/
+#    New Page              ${BASE_URL}
 #    ${selektori}=         Record Selector
 #    Log To Console        ${selektori}
 #    [Teardown]            Close Browser
@@ -74,7 +70,7 @@ ${newpassword}=         Password123
 
 Open Login Page
     [Documentation]        Testataan, että sivusto aukeaa
-    New Page               https://authentication-6o1.pages.dev/
+    New Page               ${BASE_URL}
 
     Get Title        ==    Example application
 
@@ -130,7 +126,7 @@ Salasana liian lyhyt
 Käyttäjätunnus väärässä muodossa
     [Documentation]             Käyttäjä antaa virheellisen käyttäjätunnuksen.
     Yritä kirjautua             ${INVALID_EMAIL}    ${JANE_PASSWORD} 
-    Wait For Elements State     text=Invalid email or password    visible
+    Wait For Elements State     text=Please enter a valid email address.    visible
 
 Virheellinen salasana
     [Documentation]             Käyttäjä antaa virheellisen salasanan.
@@ -139,7 +135,7 @@ Virheellinen salasana
 
 Tuntematon käyttäjätunnus
     [Documentation]             Kirjautumista yritetään tuntemattomalla käyttäjätunnuksella.
-    Yritä kirjautua             ${INVALID_EMAIL}    salasana1!
+    Yritä kirjautua             ${UNKNOWN_EMAIL}    salasana1!
     Wait For Elements State     text=Invalid email or password    visible
 
 Dashboardille ei pääse kirjautumatta
