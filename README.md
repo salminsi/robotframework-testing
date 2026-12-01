@@ -233,6 +233,15 @@ Sisällytin harjoitustyöhöni testien tekemisen kurssilla Ohjelmistoprojekti 1.
 
 Tässä osuudessa huomioitavaa on, että se ei vaadi python-dotenv-paketin asennusta, koska env.-tiedoston arvot luetaan for-silmukkaa apuna käyttäen. Lisäksi käytän apuna erillistä common.resource -tiedostoa, testitiedostojen luettavuutta parantaakseni. Tiedostot hakevat sieltä yhteiset arvot, jolloin niitä ei tarvitse määritellä testitiedostoon erikseen.
 
+Käytän siellä toistoa vähentääkseni Suite Setup ja Suite Teardown (mitä tapahtuu ensin, kun testitiedosto ajetaan ja mitä lopuksi) lisäksi Test Setup ja Test Teardown (mitä tapahtuu ennen jokaista testiä ja jokaisen testin jälkeen). Myös näiden tarkoitus on vähentää toisota:
+
+```robotframework
+Suite Setup         New Browser    chromium    headless=True
+Test Setup          New Page       ${BASE_URL}
+Test Teardown       Close Page
+Suite Teardown      Close Browser
+```
+
 # Tietoa työkalusta Robot Framework
 
 Suomalaislähtöinen v. 2005 Pekka Klärkin (ent. Laukkanen) diplomityöstä (tutustu työhön: http://eliga.fi/Thesis-Pekka-Laukkanen.pdf) alkunsa saanut ja Nokia Networksilla kehitetty Robot Framework (https://youtu.be/r5hN3oFvbfY?si=nUyzCxFuHi-Px7bk) on ilmainen avoimen lähdekoodin testiautomaatiokehys, jota käytetään erityisesti *hyväksymistestaukseen (lue lisää aiheesta alempana), sekä robotiikkaprosessien automatisointiin (RPA). Toimintoja laajennetaan eri kirjastoin, ja työkalun monipuolisuus on tehnyt siitä suositus lukuisilla eri toimialoilla. Python-pohjaisena se soveltuu laajasti käytettäväksi eri sovelluksien, niin web- kuin mobiili, sekä rajapintojen testaamiseen (https://www.nextcon.fi/blogi/mika-on-robot-framework-ja-miten-se-toimii/). Parhaiten Robot Framework sopii heterogeenisiin ympäristöihin, tarjoten valmiita kirjastoja ja yhden paikan, josta käsin hallita mm. web-käyttöliittymiä, tietokantoja, REST-rajapintoja, sulautettuja järjestelmiä ja mukautettuja käyttöliittymiä (https://www.richard-seidl.com/en/podcast/robot-framework-origin/).
