@@ -229,15 +229,15 @@ Raportti läpäistyistä testeistä:
 
 # Harjoitustyön toinen osuus
 
-Sisällytin harjoitustyöhöni testien tekemisen kurssilla Ohjelmistoprojekti 1. Olemme ko. kurssilla tehneet lipunmyynti-sovellusta Fullstack -työnä ja otin tehtäväkseni koodata työhön automaatiotestejä, jotka testaavat käyttöliittymää käyttäjän näkökulmasta (end-to-end) Robot Frameworkilla. Kaikki Robot-testit sekä tiimitovereitani varten laatima readme.md -ohjeistus ovat minun käsialaani, ja ne löytyvät osoitteesta:
+Sisällytin harjoitustyöhöni testien tekemisen kurssilla Ohjelmistoprojekti 1. Olemme ko. kurssilla tehneet lipunmyynti-sovellusta Fullstack -työnä ja laadin työhön automaatiotestejä, jotka testaavat käyttöliittymää käyttäjän näkökulmasta (end-to-end) Robot Frameworkilla. Kaikki Robot-testit sekä tiimitovereitani varten laatima readme.md -ohjeistus ovat minun käsialaani, ja ne löytyvät osoitteesta:
 
 **https://github.com/YKKOSET/Lippumyynti-ohjelma/tree/main/robot-tests.**
 
 Käyttöliittymän edetessä päivitän ja lisään testejä joulukuulle 2026 asti, jolloin projektimme on määrä valmistua.
 
-Tässä osuudessa huomioitavaa on, että se ei vaadi python-dotenv-paketin asennusta, koska env.-tiedoston arvot luetaan for-silmukkaa apuna käyttäen. Lisäksi käytän apuna erillistä common.resource -tiedostoa, testitiedostojen luettavuutta parantaakseni. Tiedostot hakevat sieltä yhteiset arvot, jolloin niitä ei tarvitse määritellä testitiedostoon erikseen.
+Tässä osuudessa huomioitavaa on, että se ei vaadi python-dotenv-paketin asennusta, koska env.-tiedoston arvot luetaan for-silmukkaa apuna käyttäen. Lisäksi käytän apuna erillistä common.resource -tiedostoa, testitiedostojen luettavuutta parantaakseni. Tiedostot hakevat sieltä yhteiset arvot, jolloin niitä ei tarvitse määritellä testitiedostoihin erikseen.
 
-Elementtejä ja selektoreita tarkastelin hieman eri tavoin: käytin Edge-selaimen Developer toolsin Elements-osuutta ja sieltä "Select an element...". Samoista työkaluista löytyy myös Recorder, jolla on kätevä nauhoittaa sivustolla tehdyt toiminnot, ja sitä kautta tarkistaa miten elementit löytyvät. Tämä auttoi ainakin jossain määrin testien kirjoittamisessa.
+Elementtien nimiä ja selektoreita tarkastelin hieman eri tavoin: käytin Edge-selaimen Developer toolsin Elements-osuutta ja sieltä "Select an element...". Samoista työkaluista löytyy myös Recorder, jolla on kätevä nauhoittaa sivustolla tehdyt toiminnot, ja sitä kautta tarkistaa miten elementit löytyvät. Varsinkin "Select an element..." auttoi ja nopeutti testien kirjoittamista.
 
 Käytin testien asetuksissa Suite Setup ja Suite Teardown (jotka ajetaan kerran testitiedostoa kohden: Suite Setup ennen ensimmäistä testiä ja Suite Teardown viimeisen testin jälkeen) lisäksi Test Setup ja Test Teardown (mitä tapahtuu ennen jokaista testiä ja jokaisen testin jälkeen). Myös näiden käyttö vähentää toistoa:
 
@@ -246,6 +246,12 @@ Suite Setup         New Browser    chromium    headless=True
 Test Setup          New Page       ${BASE_URL}
 Test Teardown       Close Page
 Suite Teardown      Close Browser
+```
+
+Tiedostossa tarkistus.robot testi 'Lipun tila vaihtuu backendissa' tarkistaa, että käyttöliittymässä tehty muutos tapahtuu myös backendissa. Tarkistus tehdään kyselyllä backendin REST-rajapintaan. Se ei tarkista varsinaisesti tallentumista tietokantaan kuitenkaan. Mikäli lopputulema haluttaisiin lukea tietokannasta, voitaisiin testissä käyttää apuna kirjastoa DatabaseLibrary (https://docs.robotframework.org/docs/different_libraries/database) ja suorittaa SQL-kyselyitä. Käyttämäni kirjasto rajapintakyselyyn on RequestsLibrary (https://docs.robotframework.org/docs/different_libraries/requests), jonka voit asentaa:
+
+```cmd
+pip install robotframework-requests
 ```
 
 # Tietoa työkalusta Robot Framework
@@ -264,6 +270,12 @@ Hyväksymistestauksella tarkoitetaan ohjelmistotestauksen viimeistä vaihetta, e
 
 *"Robot Frameworkia testataan Robot Frameworkilla. Projekti ylläpitää lähes 7 000 Robot Frameworkin testitapausta itse frameworkille sekä useita satoja yksikkötestejä."* 
 (https://www.richard-seidl.com/en/podcast/robot-framework-origin/)
+
+# Mitä opin harjoitustyössä?
+
+Oli hyödyllistä toteuttaa kaksi erilaista testaustyötä. Tämän repositorion testaustehtävä rakensi hyvän rungon, ja auttoi pääsemään eteenpäin toisessa osuudessa, johon lopulta kirjoitin yhteensä 44 eri testiä: pyrin panostamaan käyttöliittymän toiminnallisuuksien kattavaan testaamiseen, mutta määrän sijasta yksittäisen testin laatuun. Eli varmistin mm. että jokainen testi todentaa asian, jota testataan. Testi voi mennä läpi, vaikka todentaminen jäisi tekemättä. Tässä repositoriossa testejä on puolestaan 22 kpl. 
+
+Opin täsmällistä tietoa testiautomaatiokehys Robot Frameworkista, mutta myös yleisiä asioita testaamisesta, kuten testaamisen eri tasot: käyttöliittymän, rajapinnan ja tietokannan tarkistus todistavat eri asioita. Opin kirjoittamaan hyvien käytänteiden mukaista Robot Frameworkia ja lukemaan virhelokia sekä etsimään elementtien nimiä ja selektoreita. Jatkossa mikäli työtehtäväni sisältää testaamista, koen hallitsevani Robot Frameworkin jo aika hyvin.
 
 # In english: Robot Framework Authentication Tests
 
