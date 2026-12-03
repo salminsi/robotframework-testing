@@ -235,6 +235,8 @@ Sisällytin harjoitustyöhöni testien tekemisen kurssilla Ohjelmistoprojekti 1.
 
 Käyttöliittymän edetessä päivitän ja lisään testejä joulukuulle 2026 asti, jolloin projektimme on määrä valmistua.
 
+Testit ajetaan paikallisesti (localhost), koska työmme ei ole tällä hetkellä julkaistuna. Työ oli Renderissä, mutta käytämme PostgreSQL-tietokantaa, joka on siellä maksutta käytössä vain kuukauden, joten työmme poistui sieltä.
+
 Tässä osuudessa huomioitavaa on, että se ei vaadi python-dotenv-paketin asennusta, koska env.-tiedoston arvot luetaan for-silmukkaa apuna käyttäen. Lisäksi käytän apuna erillistä common.resource -tiedostoa, testitiedostojen luettavuutta parantaakseni. Tiedostot hakevat sieltä yhteiset arvot, jolloin niitä ei tarvitse määritellä testitiedostoihin erikseen.
 
 Elementtien nimiä ja selektoreita tarkastelin hieman eri tavoin: käytin Edge-selaimen Developer toolsin Elements-osuutta ja sieltä "Select an element...". Samoista työkaluista löytyy myös Recorder, jolla on kätevä nauhoittaa sivustolla tehdyt toiminnot, ja sitä kautta tarkistaa miten elementit löytyvät. Varsinkin "Select an element..." auttoi ja nopeutti testien kirjoittamista.
